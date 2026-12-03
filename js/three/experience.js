@@ -422,9 +422,11 @@ export class CafeExperience {
     for (let i = 0; i < 9; i++) {
       const pt = this.points[Math.floor((i / 9) * 230) + 8];
       const side = i % 2 ? 1 : -1;
-      palms.push([pt.x + side * (5 + rng() * 5), pt.z + rng() * 4]);
+      const px = pt.x + side * (5 + rng() * 5), pz = pt.z + rng() * 4;
+      if (pz < 20 && Math.abs(px) < 16) continue;
+      palms.push([px, pz]);
     }
-    palms.push([-15, -18], [15, -20], [-17, -6], [17, -9], [-9, 8], [9.5, 9]);
+    palms.push([-15, -18], [15, -20], [-17, -6], [17, -9], [-19, 15], [20, 5]);
     for (const [x, z] of palms) {
       const p = this._palm(6 + rng() * 4, (rng() - 0.5) * 2.4, rng);
       p.position.set(x, 0, z);
