@@ -156,9 +156,19 @@ export class CafeExperience {
     const ground = new THREE.Mesh(g, this._mat('#7c8a4f', { roughness: 1 }));
     ground.receiveShadow = true;
     this.scene.add(ground);
-    // Stone terrace around the pool and café.
-    const terrace = new THREE.Mesh(new THREE.BoxGeometry(34, 0.3, 30), this._mat('#d9c7a6', { roughness: 0.9 }));
-    terrace.position.set(0, 0.0, -6);
+    // Stone terrace around the pool and café, with an opening for the pool and the channel's last stretch.
+    const outer = new THREE.Shape();
+    outer.moveTo(-17, 9); outer.lineTo(17, 9); outer.lineTo(17, -21); outer.lineTo(-17, -21); outer.closePath();
+    const hole = new THREE.Path();
+    // Pool (with rim) spans x ±8.6, z -6.4..5.8; channel enters at x ±2.7 from z 5.8 to 9.
+    hole.moveTo(-8.6, 5.8); hole.lineTo(-2.7, 5.8); hole.lineTo(-2.7, 9.01); hole.lineTo(2.7, 9.01); hole.lineTo(2.7, 5.8);
+    hole.lineTo(8.6, 5.8); hole.lineTo(8.6, -6.4); hole.lineTo(-8.6, -6.4); hole.closePath();
+    outer.holes.push(hole);
+    const tg = new THREE.ExtrudeGeometry(outer, { depth: 0.3, bevelEnabled: false });
+    tg.rotateX(Math.PI / 2); // shape y → world z, extrusion goes downward
+    tg.computeVertexNormals();
+    const terrace = new THREE.Mesh(tg, this._mat('#d9c7a6', { roughness: 0.9, side: THREE.DoubleSide }));
+    terrace.position.y = 0.15;
     terrace.receiveShadow = true;
     this.scene.add(terrace);
   }
