@@ -213,8 +213,8 @@ export class CafeExperience {
     ], false, 'centripetal');
     const pts = this.points = this.curve.getSpacedPoints(260);
     this.channelLength = this.curve.getLength();
-    const stone = this._mat('#cbb89a', { roughness: 0.95 });
-    const dry = this._mat('#a68f70', { roughness: 1 });
+    const stone = this._mat('#cbb89a', { roughness: 0.95, side: THREE.DoubleSide });
+    const dry = this._mat('#a68f70', { roughness: 1, side: THREE.DoubleSide });
     const floor = new THREE.Mesh(this._ribbon(pts, -2.1, 2.1, -0.55), dry); floor.receiveShadow = true;
     const coping = new THREE.Group();
     for (const [a, b] of [[-2.7, -2.1], [2.1, 2.7]]) {
@@ -230,7 +230,7 @@ export class CafeExperience {
       uHorizon: { value: sky.clone() }, uDeep: { value: new THREE.Color('#1f4b4a') }, uShallow: { value: new THREE.Color('#4f8a80') },
       uLengthScale: { value: this.channelLength / 1.5 },
     };
-    this.waterMat = new THREE.ShaderMaterial({ uniforms, vertexShader: WATER_VERT, fragmentShader: WATER_FRAG, transparent: true });
+    this.waterMat = new THREE.ShaderMaterial({ uniforms, vertexShader: WATER_VERT, fragmentShader: WATER_FRAG, transparent: true, side: THREE.DoubleSide });
     const water = new THREE.Mesh(this._ribbon(pts, -2.1, 2.1, -0.16), this.waterMat);
     water.renderOrder = 2;
     this.scene.add(water);
