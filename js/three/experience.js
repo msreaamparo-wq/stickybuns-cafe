@@ -215,14 +215,14 @@ export class CafeExperience {
     this.channelLength = this.curve.getLength();
     const stone = this._mat('#cbb89a', { roughness: 0.95, side: THREE.DoubleSide });
     const dry = this._mat('#a68f70', { roughness: 1, side: THREE.DoubleSide });
-    const floor = new THREE.Mesh(this._ribbon(pts, -2.1, 2.1, -0.55), dry); floor.receiveShadow = true;
+    const floor = new THREE.Mesh(this._ribbon(pts, -2.1, 2.1, 0.03), dry); floor.receiveShadow = true;
     const coping = new THREE.Group();
     for (const [a, b] of [[-2.7, -2.1], [2.1, 2.7]]) {
-      const m = new THREE.Mesh(this._ribbon(pts, a, b, 0.12), stone); m.receiveShadow = true; coping.add(m);
+      const m = new THREE.Mesh(this._ribbon(pts, a, b, 0.7), stone); m.receiveShadow = true; coping.add(m);
     }
     const wallMat = this._mat('#b9a585', { roughness: 0.95, side: THREE.DoubleSide });
-    for (const off of [-2.1, 2.1]) coping.add(new THREE.Mesh(this._wall(pts, off, -0.55, 0.12), wallMat));
-    for (const off of [-2.7, 2.7]) coping.add(new THREE.Mesh(this._wall(pts, off, -0.02, 0.12), wallMat));
+    for (const off of [-2.1, 2.1]) coping.add(new THREE.Mesh(this._wall(pts, off, 0.03, 0.7), wallMat));
+    for (const off of [-2.7, 2.7]) coping.add(new THREE.Mesh(this._wall(pts, off, -0.05, 0.7), wallMat));
     this.scene.add(floor, coping);
 
     const uniforms = {
@@ -231,7 +231,7 @@ export class CafeExperience {
       uLengthScale: { value: this.channelLength / 1.5 },
     };
     this.waterMat = new THREE.ShaderMaterial({ uniforms, vertexShader: WATER_VERT, fragmentShader: WATER_FRAG, transparent: true, side: THREE.DoubleSide });
-    const water = new THREE.Mesh(this._ribbon(pts, -2.1, 2.1, -0.16), this.waterMat);
+    const water = new THREE.Mesh(this._ribbon(pts, -2.1, 2.1, 0.42), this.waterMat);
     water.renderOrder = 2;
     this.scene.add(water);
 
@@ -239,7 +239,7 @@ export class CafeExperience {
     const poolW = 16, poolD = 11, poolZ = -0.3;
     const basin = new THREE.Group();
     const basinFloor = new THREE.Mesh(new THREE.PlaneGeometry(poolW, poolD).rotateX(-Math.PI / 2), dry);
-    basinFloor.position.set(0, -0.55, poolZ); basinFloor.receiveShadow = true;
+    basinFloor.position.set(0, 0.17, poolZ); basinFloor.receiveShadow = true;
     basin.add(basinFloor);
     const rim = this._mat('#e2d3b5', { roughness: 0.8 });
     const rimPieces = [[poolW + 1.2, 0.6, 0, poolZ + poolD / 2 + 0.3], [poolW + 1.2, 0.6, 0, poolZ - poolD / 2 - 0.3]];
@@ -248,16 +248,16 @@ export class CafeExperience {
       if (z > poolZ) {
         for (const sx of [-1, 1]) {
           const seg = new THREE.Mesh(new THREE.BoxGeometry(w / 2 - 2.7, 0.7, d), rim);
-          seg.position.set(sx * (2.7 + (w / 2 - 2.7) / 2), -0.2, z); seg.castShadow = seg.receiveShadow = true; basin.add(seg);
+          seg.position.set(sx * (2.7 + (w / 2 - 2.7) / 2), 0.37, z); seg.castShadow = seg.receiveShadow = true; basin.add(seg);
         }
       } else {
         const seg = new THREE.Mesh(new THREE.BoxGeometry(w, 0.7, d), rim);
-        seg.position.set(x, -0.2, z); seg.castShadow = seg.receiveShadow = true; basin.add(seg);
+        seg.position.set(x, 0.37, z); seg.castShadow = seg.receiveShadow = true; basin.add(seg);
       }
     }
     for (const sx of [-1, 1]) {
       const seg = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.7, poolD), rim);
-      seg.position.set(sx * (poolW / 2 + 0.3), -0.2, poolZ); seg.castShadow = seg.receiveShadow = true; basin.add(seg);
+      seg.position.set(sx * (poolW / 2 + 0.3), 0.37, poolZ); seg.castShadow = seg.receiveShadow = true; basin.add(seg);
     }
     this.scene.add(basin);
     const poolGeo = new THREE.PlaneGeometry(poolW, poolD, 1, 1).rotateX(-Math.PI / 2);
@@ -272,7 +272,7 @@ export class CafeExperience {
     this.poolMat.uniforms.uSun.value = sunDir;
     this.poolMat.uniforms.uLengthScale.value = 7;
     this.pool = new THREE.Mesh(poolGeo, this.poolMat);
-    this.pool.position.set(0, -0.5, poolZ);
+    this.pool.position.set(0, 0.42, poolZ);
     this.pool.renderOrder = 2;
     this.scene.add(this.pool);
     this.poolZ = poolZ; this.poolD = poolD;
