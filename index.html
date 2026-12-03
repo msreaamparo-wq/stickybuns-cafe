@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Stickybuns Cafe · Guindulman, Bohol</title>
+  <meta name="description" content="Stickybuns Cafe in Guindulman, Bohol — espresso drinks, frappes, barista specials and baked goods. Order ahead for pickup or dine-in.">
+  <meta name="theme-color" content="#3a2418">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%233a2418'/%3E%3Cpath d='M20 34c0-8 6-14 13-14 6 0 11 4 11 10 0 5-4 8-8 8-3 0-5-2-5-5 0-2 2-4 4-4' fill='none' stroke='%23e9c58f' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+      "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js",
+      "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/ScrollTrigger.js",
+      "@supabase/supabase-js": "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm"
+    }
+  }
+  </script>
+</head>
+<body data-layout="public">
+  <a class="skip" href="#app">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="#/" aria-label="Stickybuns Cafe home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30"/><path d="M20 34c0-8 6-14 13-14 6 0 11 4 11 10 0 5-4 8-8 8-3 0-5-2-5-5 0-2 2-4 4-4"/></svg>
+      <span>Stickybuns</span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="#/">Home</a>
+      <a href="#/menu">Menu</a>
+      <a href="#/about">About</a>
+      <a href="#/gallery">Gallery</a>
+      <a href="#/contact">Visit</a>
+      <a href="#/order-tracking">Track order</a>
+      <a id="account-link" href="#/customer/login">Sign in</a>
+    </nav>
+    <a class="cart-link" href="#/checkout" aria-label="Cart">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      <span id="cart-count" hidden>0</span>
+    </a>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <div>
+      <p class="ft-name">Stickybuns Cafe</p>
+      <p id="ft-address"></p>
+      <p id="ft-phone"></p>
+      <p id="ft-ig"></p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#/menu">Menu</a>
+      <a href="#/order-tracking">Track an order</a>
+      <a href="#/customer/login">Customer sign in</a>
+      <a href="#/staff/login">Staff</a>
+      <a href="#/owner/login">Owner</a>
+    </nav>
+  </footer>
+
+  <noscript><p class="page narrow">This site needs JavaScript for the menu and ordering. You can still call the cafe at +63 920 487 1079.</p></noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
