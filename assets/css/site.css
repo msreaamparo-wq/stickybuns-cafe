@@ -51,6 +51,7 @@ body[data-route="/"] .site-header { position: fixed; inset: 0 0 auto 0; backgrou
 .nav-toggle { display: none; margin-left: auto; background: none; border: 1px solid var(--line); border-radius: var(--r); padding: .45rem .8rem; font: inherit; color: var(--espresso); }
 .cart-link { position: relative; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; color: var(--espresso); }
 .cart-link svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+#cart-count[hidden] { display: none; }
 #cart-count { position: absolute; top: 2px; right: 0; min-width: 19px; height: 19px; border-radius: 10px; background: var(--caramel); color: #fff; font-size: .72rem; font-weight: 700; display: grid; place-items: center; padding: 0 4px; }
 @media (max-width: 860px) {
   .nav-toggle { display: block; }

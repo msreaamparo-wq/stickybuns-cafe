@@ -121,6 +121,7 @@ export async function render(app) {
     return;
   }
   setLoad(1, 'Ready');
+  window.__stickybunsScene = xp; // handy for debugging in the console
   xp.start();
   setTimeout(() => loader.classList.add('done'), 250);
 
