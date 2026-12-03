@@ -1,5 +1,7 @@
 # Stickybuns Cafe: website and café management system
 
+**Live:** https://msreaamparo-wq.github.io/stickybuns-cafe/
+
 A full-stack site for Stickybuns Cafe in Guindulman, Bohol. It has four parts:
 
 - **Public website.** It opens with an interactive 3D scene: water fills a garden channel and a reflecting pool, and the café rises as the water passes.
@@ -58,7 +60,7 @@ python3 -m http.server 5173      # or: npx serve .
 # open http://localhost:5173
 ```
 
-Then add `http://localhost:5173` under **Supabase → Authentication → URL Configuration → Redirect URLs** so sign-up, invite and password-reset emails return to your site. Do the same with your real domain once it is live.
+Then add `http://localhost:5173` and `https://msreaamparo-wq.github.io/stickybuns-cafe/` under **Supabase → Authentication → URL Configuration → Redirect URLs** so sign-up, invite and password-reset emails return to your site. Do the same with your real domain once it is live.
 
 ## Deploy
 
